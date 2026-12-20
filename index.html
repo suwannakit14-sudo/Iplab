@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b12">
+  <meta name="description" content="เครื่องมือตรวจสอบ Public IP และข้อมูลเครือข่าย พร้อมเครื่องมือ Network ฟรี">
+  <title>IP & Network Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="หน้าแรก">
+      <span class="brand-mark">N</span><span class="brand-name" id="brandName">IP<span>LAB</span></span>
+    </a>
+    <nav><a class="active" href="#overview">ภาพรวม</a><a href="#tools">เครื่องมือ</a><a href="#about">เกี่ยวกับ</a></nav>
+    <button class="icon-button" id="refreshTop" title="รีเฟรชข้อมูล" aria-label="รีเฟรชข้อมูล">↻</button>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="eyebrow"><span class="live-dot"></span> NETWORK STATUS · ONLINE TOOLS</div>
+      <h1>รู้จักเครือข่าย<br><span>ของคุณให้มากขึ้น</span></h1>
+      <p class="hero-copy">ตรวจสอบ Public IP, ตำแหน่งโดยประมาณ, ผู้ให้บริการอินเทอร์เน็ต และรายละเอียดเครือข่ายของคุณได้ในที่เดียว</p>
+      <div class="hero-actions"><a class="button primary" href="#ip-card">ตรวจสอบ IP ของฉัน <span>↗</span></a><a class="button ghost" href="#tools">ดูเครื่องมือทั้งหมด</a></div>
+    </section>
+
+    <section class="section-heading" id="ip-card">
+      <div><div class="eyebrow">YOUR PUBLIC ADDRESS</div><h2>IP Address ของคุณ</h2></div>
+      <span class="updated" id="lastUpdated">กำลังโหลดข้อมูล…</span>
+    </section>
+
+    <section class="ip-grid">
+      <article class="panel ip-panel">
+        <div class="panel-top"><span class="panel-label"><span class="status-dot"></span> PUBLIC IPv4</span><span class="chip" id="ipv4Status">กำลังตรวจสอบ</span></div>
+        <div class="ip-value" id="ipv4">กำลังโหลด…</div>
+        <div class="ip-foot"><span id="ipv4Hint">หมายเลข IP ที่เว็บไซต์ภายนอกมองเห็น</span><button class="copy-button" data-copy="ipv4">คัดลอก <span>▣</span></button></div>
+      </article>
+      <article class="panel ip-panel">
+        <div class="panel-top"><span class="panel-label"><span class="status-dot blue"></span> PUBLIC IPv6</span><span class="chip" id="ipv6Status">กำลังตรวจสอบ</span></div>
+        <div class="ip-value smaller" id="ipv6">กำลังโหลด…</div>
+        <div class="ip-foot"><span id="ipv6Hint">การเชื่อมต่อ IPv6</span><button class="copy-button" data-copy="ipv6">คัดลอก <span>▣</span></button></div>
+      </article>
+    </section>
+
+    <section class="details-grid">
+      <article class="panel details-panel">
+        <div class="panel-heading"><div><div class="eyebrow">IP GEOLOCATION</div><h3>ข้อมูลเครือข่าย</h3></div><span class="heading-icon">◎</span></div>
+        <div class="info-list">
+          <div class="info-row"><span>ประเทศ</span><strong id="country">—</strong></div>
+          <div class="info-row"><span>เมือง / ภูมิภาค</span><strong id="region">—</strong></div>
+          <div class="info-row"><span>ผู้ให้บริการ (ISP)</span><strong id="isp">—</strong></div>
+          <div class="info-row"><span>องค์กร</span><strong id="org">—</strong></div>
+          <div class="info-row"><span>ASN</span><strong id="asn">—</strong></div>
+          <div class="info-row"><span>เขตเวลา</span><strong id="timezone">—</strong></div>
+        </div>
+        <p class="fine-print">ตำแหน่งเป็นการประเมินจากฐานข้อมูล IP ไม่ใช่ตำแหน่ง GPS และอาจคลาดเคลื่อนได้</p>
+      </article>
+      <article class="panel details-panel">
+        <div class="panel-heading"><div><div class="eyebrow">BROWSER FINGERPRINT</div><h3>ข้อมูลอุปกรณ์</h3></div><span class="heading-icon">⌘</span></div>
+        <div class="info-list">
+          <div class="info-row"><span>เบราว์เซอร์</span><strong id="browser">—</strong></div>
+          <div class="info-row"><span>ระบบปฏิบัติการ</span><strong id="os">—</strong></div>
+          <div class="info-row"><span>ขนาดหน้าจอ</span><strong id="screen">—</strong></div>
+          <div class="info-row"><span>ภาษา</span><strong id="language">—</strong></div>
+          <div class="info-row"><span>เขตเวลาเครื่อง</span><strong id="localTimezone">—</strong></div>
+          <div class="info-row"><span>สถานะออนไลน์</span><strong class="success" id="online">ออนไลน์</strong></div>
+        </div>
+        <p class="fine-print">ข้อมูลอุปกรณ์อ่านจากเบราว์เซอร์ของคุณ ไม่ได้ส่งไปเก็บบนเซิร์ฟเวอร์ของเว็บไซต์นี้</p>
+      </article>
+    </section>
+
+    <section class="tools-section" id="tools">
+      <div class="section-heading"><div><div class="eyebrow">NETWORK UTILITIES</div><h2>เครื่องมือเครือข่าย</h2><p class="subheading">เครื่องมือพื้นฐานสำหรับตรวจสอบการเชื่อมต่อของคุณ</p></div></div>
+      <div class="tool-grid">
+        <article class="panel tool-card"><div class="tool-icon">⌕</div><h3>DNS Lookup</h3><p>ค้นหา DNS record ของโดเมนผ่าน DNS-over-HTTPS</p><div class="tool-form"><input id="dnsDomain" type="text" value="example.com" placeholder="example.com" autocomplete="off"><select id="dnsType" aria-label="ชนิด DNS"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option><option>CNAME</option></select></div><button class="button primary full" id="dnsButton">ค้นหา DNS <span>→</span></button><div class="result-box" id="dnsResult" aria-live="polite">ผลลัพธ์จะแสดงที่นี่</div></article>
+        <article class="panel tool-card"><div class="tool-icon">◉</div><h3>ตรวจสอบ IP</h3><p>ค้นหาข้อมูลประเทศและผู้ให้บริการจาก IP ที่ระบุ</p><div class="tool-form"><input id="lookupIp" type="text" placeholder="เช่น 8.8.8.8" autocomplete="off"></div><button class="button primary full" id="lookupButton">ค้นหาข้อมูล IP <span>→</span></button><div class="result-box" id="lookupResult" aria-live="polite">ผลลัพธ์จะแสดงที่นี่</div></article>
+        <article class="panel tool-card"><div class="tool-icon">⌁</div><h3>ทดสอบการเชื่อมต่อ</h3><p>วัดเวลาในการตอบสนองของ HTTPS endpoint ตัวอย่าง</p><div class="tool-form"><input id="pingUrl" type="url" value="https://www.cloudflare.com/cdn-cgi/trace" placeholder="https://example.com"></div><button class="button primary full" id="pingButton">เริ่มทดสอบ <span>→</span></button><div class="result-box" id="pingResult" aria-live="polite">ผลลัพธ์จะแสดงที่นี่</div><small class="tool-note">เป็นการวัด HTTP response time ไม่ใช่ ICMP ping</small></article>
+        <article class="panel tool-card"><div class="tool-icon">⌗</div><h3>ข้อมูล User Agent</h3><p>ดู User Agent ที่เบราว์เซอร์ส่งให้เว็บไซต์</p><button class="button ghost full" id="uaButton">แสดง User Agent <span>→</span></button><div class="result-box" id="uaResult" aria-live="polite">กดปุ่มเพื่อแสดงข้อมูล</div></article>
+      </div>
+    </section>
+
+    <section class="privacy panel" id="about"><div class="privacy-icon">◈</div><div><h3>ความเป็นส่วนตัวสำคัญ</h3><p>เครื่องมือนี้เรียก API ภายนอกเพื่ออ่าน Public IP และข้อมูล IP โดยตรงจากเบราว์เซอร์ ไม่มีระบบบัญชีผู้ใช้และไม่มีการบันทึกประวัติ IP ลงฐานข้อมูลของเว็บไซต์ ตรวจสอบนโยบายของผู้ให้บริการ API ก่อนใช้งานจริง</p></div></section>
+  </main>
+  <footer><span>© <span id="year"></span> <b id="footerBrand">IPLAB</b>. Network tools for everyone.</span><span>Made for the open web <span class="footer-heart">◆</span></span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
